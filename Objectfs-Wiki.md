@@ -2,4 +2,41 @@
 Installation steps are described in [readme](https://github.com/catalyst/moodle-tool_objectfs#installation).
 
 # Integration testing
-Objectfs supports integration testing with S3, Azure and Swift storage ([Test client initialisation](https://github.com/catalyst/moodle-tool_objectfs/blob/master/tests/classes/test_file_system.php))
+Objectfs supports integration testing with S3, Azure and Swift storage ([Test client initialisation](https://github.com/catalyst/moodle-tool_objectfs/blob/master/tests/classes/test_file_system.php)).
+
+To run integration tests follow steps below:
+## Install `tool_objectfs` plugin and required SDK libraries.
+## Initialise php unit environment:
+`php admin/tool/phpunit/cli/init.php`
+## Set integration credentials in `config.php` for one of the supported storage:
+### S3:
+```
+$CFG->phpunit_objectfs_s3_integration_test_credentials = array(
+    's3_key' => 'Your key',
+    's3_secret' => 'Your secret',
+    's3_bucket' => 'Your bucket',
+    's3_region' => 'Your region',
+);
+```
+### Azure:
+```
+$CFG->phpunit_objectfs_azure_integration_test_credentials = array(
+    'azure_accountname' => 'Your account name',
+    'azure_container' => 'Your container',
+    'azure_sastoken' => 'Your sas token',
+);
+```
+### Swift:
+```
+$CFG->phpunit_objectfs_swift_integration_test_credentials = array(
+    'openstack_authurl' => 'Your auth URL',
+    'openstack_region' => 'Your region',
+    'openstack_container' => 'Your container',
+    'openstack_username' => 'Your username',
+    'openstack_password' => 'Your password',
+    'openstack_tenantname' => 'Your tenantname',
+    'openstack_projectid' => 'Your project ID',
+);
+```
+### Run Objectfs tests:
+`vendor/bin/phpunit -c admin/tool/objectfs/`
