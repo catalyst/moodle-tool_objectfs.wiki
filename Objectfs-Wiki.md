@@ -10,7 +10,7 @@ To run integration tests follow steps below:
 `php admin/tool/phpunit/cli/init.php`
 3. Set integration credentials in `config.php` for one of the supported storage:
   * S3:
-```
+```php
 $CFG->phpunit_objectfs_s3_integration_test_credentials = array(
     's3_key' => 'Your key',
     's3_secret' => 'Your secret',
@@ -19,7 +19,7 @@ $CFG->phpunit_objectfs_s3_integration_test_credentials = array(
 );
 ```
   * Azure:
-```
+```php
 $CFG->phpunit_objectfs_azure_integration_test_credentials = array(
     'azure_accountname' => 'Your account name',
     'azure_container' => 'Your container',
@@ -27,7 +27,7 @@ $CFG->phpunit_objectfs_azure_integration_test_credentials = array(
 );
 ```
   * Swift:
-```
+```php
 $CFG->phpunit_objectfs_swift_integration_test_credentials = array(
     'openstack_authurl' => 'Your auth URL',
     'openstack_region' => 'Your region',
@@ -39,4 +39,6 @@ $CFG->phpunit_objectfs_swift_integration_test_credentials = array(
 );
 ```
   * Run Objectfs tests:
-`vendor/bin/phpunit -c admin/tool/objectfs/`
+```php
+vendor/bin/phpunit -c admin/tool/objectfs/
+```
