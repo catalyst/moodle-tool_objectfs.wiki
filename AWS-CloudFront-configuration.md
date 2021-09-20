@@ -115,9 +115,19 @@ php admin/cli/cfg.php --component=tool_objectfs --name=cloudfrontresourcedomain 
 php admin/cli/cfg.php --component=tool_objectfs --name=cloudfrontkeypairid --set='your key pair id'
 php admin/cli/cfg.php --component=tool_objectfs --name=cloudfrontprivatekey --set='cloudfront.pem'
 ```
-2. Open Dev Tool Network tab and navigate to the _/admin/tool/objectfs/presignedurl_tests.php_ page.
-3. Confirm, that file requests like _/pluginfile.php/1/tool_objectfs/settings/0/testvideo.mp4_ get redirected to pre-signed CloudFront URL (HTTP status 303).
-4. Confirm, that requests to pre-signed CloudFront URL return requested data (HTTP status 200).
+2. Please note that _cloudfrontprivatekey_ setting can can be one of the following:
+  * a file name with the pem extension (described in this wiki), or
+  * a PEM formatted string, eg:
+```
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAynfONnizsVKXwuoXXWZC948QFsZme3zXUJ7PDrd4fKBpDCPr
+...
+TPdsThtG51qIzZxYw4jlle2jCArTEta9meJRwpU9X32omvHLdENBnw==
+-----END RSA PRIVATE KEY-----
+```
+3. Open Dev Tool Network tab and navigate to the _/admin/tool/objectfs/presignedurl_tests.php_ page.
+4. Confirm, that file requests like _/pluginfile.php/1/tool_objectfs/settings/0/testvideo.mp4_ get redirected to pre-signed CloudFront URL (HTTP status 303).
+5. Confirm, that requests to pre-signed CloudFront URL return requested data (HTTP status 200).
 
 ### A fix for [MDL-70323](https://tracker.moodle.org/browse/MDL-70323) and [mod_hvp](https://github.com/h5p/h5p-php-library/pull/90)
 1. Put the following lines into your _config.php_ to make sure H5P activities are displayed correctly:
